@@ -1,0 +1,309 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: #ddd;
+    font-family:Arial, Helvetica, sans-serif;
+    color: #222;
+}
+body >.page{
+    width: 210mm;
+    height: 297mm;
+    margin: 0px auto ;
+    background-color: #fff;
+    position: relative;
+    overflow: hidden;
+
+    -webkit-print-color-adjust: exact;  
+    print-color-adjust: exact;
+}
+/* decoration verte ( pseudo element , sans balise vide )*/
+.page::before, .page::after, .content::before, .content::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+.page::before{
+    top: 0;
+    height: 45mm;
+    background-color: #e3eee0;
+    clip-path: polygon(0 0,100% 0,100% 65%,42% 100%,0 70%);
+}
+ .page::after{
+    top: 0;
+    height: 40mm;
+    background-color: #a9cf96;
+    clip-path: polygon(0 0, 100% 0,100% 100%);
+}
+.content::before{
+    bottom: 0;
+    height: 40mm;
+    background-color: #e3eee0;
+    clip-path: polygon(0 20%, 65% 100%, 0 100%) ; 
+}
+.content::after{
+    bottom: 0;
+    height: 17mm;
+    background-color: #a9cf96;
+    clip-path: polygon(0 0, 100% 55%, 0 100%) ;
+}
+/* photo */ 
+.photo{
+    position: absolute;
+    top: 7mm ; 
+    right: 12mm;
+    left: 12mm;
+    width: 47mm ;
+    height: 47mm;
+    border-radius: 50%;
+    border: 1.2mm solid #fff;
+    background-color: #222;
+    overflow: hidden;
+    z-index: 2;
+}
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* juster l' image a la cercle */
+}
+.contact{
+    position: absolute;
+    top: 6mm;
+    right: 8mm;
+    z-index: 2;
+    font-size: 9.5pt;
+    font-style: normal;
+    text-align: right;
+}
+/* .contact p{
+    margin-bottom: 2.5mm;
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    margin-left: 0px;
+}
+.contact p img{
+    width: 5mm;
+    height: 5mm;
+    object-fit: contain;
+    color: inherit;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+    font-weight: bolder;
+}
+.contact p:hover img{
+    transform: scale(1.3);
+    transform: translateY(-3px);
+} */
+/* .contact p::after{
+    display: inline-block;
+    width: 9mm;
+    font-size: 120pt;
+}
+.contact p::after {
+  content:"";
+  display: inline-block;
+  width: 5mm;
+  height: 5mm;
+  margin-left: 4mm;
+  vertical-align: middle;
+  background-color: #2e7d32;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+/* Les logo grossit en lus */
+/* .contact p:hover::after{
+    transform: scale(1.3);
+}
+
+.contact .lieu {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z'/%3E%3C/svg%3E");
+}
+.contact .tel {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200 5.600 1.300V21c0 .600-.400 1-1 1C10.600 22 2 13.400 2 3c0-.600.400-1 1-1h4.500l1.300 5.600z'/%3E%3C/svg%3E");
+}
+.contact .mail {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 5h20v14H2zm2 2v1l8 5 8-5V7l-8 5z'/%3E%3C/svg%3E");
+}
+.contact .web {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.500' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E");
+} */
+ */
+
+.contact {
+    position: absolute;
+    top: 5mm;
+    height: 5mm;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 2mm ;
+}
+.contact p{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+}
+
+.contact p a {
+    display: inline-flex;
+    align-items: center;
+    color: #000;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.contact p img {
+    width: 22px;
+    height: 22px;
+    margin-left: 4mm;
+    /* filter: invert(39%) sepia(72%) saturate(500%)
+            hue-rotate(75deg) brightness(90%) contrast(90%); */
+    transition: transform 0.3s; 
+}
+.contact p:hover img{
+    transform: scale(0,5);
+}
+.contact p:hover a {
+    transform: translateY(-2px);
+}
+
+
+
+/* colonne */
+.content{
+    display: flex;
+    padding-top: 63mm;
+    padding-bottom: 50mm ;
+    height: 100%;
+    margin-bottom: 60mm;
+
+}
+aside{
+    width: 78mm;
+    padding: 0 7mm 0 8mm ;
+    position: relative;
+    z-index: 1;
+}
+main{
+    flex: 1;
+    padding: 0 9mm 2mm 7mm ;
+    position: relative;
+    z-index: 1;
+    border-left: 1mm solid #bbb;
+    height: 210mm;
+    margin-top: -10mm;
+    padding-top: 10mm;
+    
+}
+/* Identité */
+.identity{
+    text-align: center;
+    margin-bottom: 9mm;
+}
+.identity h1 {
+    font-size: 15pt;
+    font-weight: bold;
+    color: #444;
+}
+.identity h1 dt{
+        text-transform: uppercase;
+}
+.identity p {
+    font-size: 13.5pt;
+    line-height: 1.3;
+    margin-top: 2mm;
+}
+/* Titres */
+h2{
+    background-color: #ececef;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    text-align: center;
+    font-size: 14pt;
+    padding: 1mm;
+    text-transform: uppercase;
+    margin-bottom: 4mm;
+}
+section{
+    margin-bottom: 7mm;
+}
+section div .box1{
+    font-size: 10pt;
+}
+/* Qualités et langues */
+dl div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10pt;
+    padding: 1.5mm 0 2mm;
+    border-bottom: 1mm solid #474d45;
+    margin-bottom: 1mm;
+}
+ul{
+    padding-left: 5mm ;
+}
+li{
+    font-size: 9pt;
+    line-height: 1.3;
+}
+
+
+.profil p{
+    margin-bottom: 2.5mm;
+    font-size: 10pt;
+}
+
+article{
+    margin-bottom: 5mm;
+}
+.date {
+    font-size: 9pt;
+    font-weight: bold;
+    font-style: italic;
+}
+h3{
+    font-size: 9pt;
+    font-weight: bolder;
+    line-height: 1.35;
+    margin-bottom: 3mm;
+}
+h3 + p {
+    font-size: 9pt;
+}
+.box{
+    display: grid;
+    grid-template-columns: 38mm 1fr;
+    margin-bottom: 3.5mm;
+    break-inside: avoid;
+    margin-top: 2mm;
+}
+
+
+/* Caracteristique de la page destinée a l' impression */ 
+@page{
+    size: A4; 
+    margin:0
+}
+/* Application des style lorsq' on imprime notre page */
+@media print {
+    body{
+        background-color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    .page{
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+    }
+}
